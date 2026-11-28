@@ -2,6 +2,8 @@
 
 A YouTube-style website of hand-picked videos for learning to code and cracking interviews, in English, Hindi and Telugu.
 
+**Live site: [code-tube-eta.vercel.app](https://code-tube-eta.vercel.app)**. Open it in any browser, no sign-up needed.
+
 - 198 videos and full-course playlists from 96 channels, chosen for clear explanations rather than view counts
 - Topics: Python, C++, Java, JavaScript, Go, Rust, C, SQL, web, backend, DevOps, build-from-scratch projects, DSA, system design, CS fundamentals, interview practice, ML, GenAI, agentic AI, research papers, university lectures and tech talks
 - Videos play on the site with YouTube's official embedded player
@@ -35,7 +37,18 @@ Don't add a `server.js`, `index.js` or `app.js` at the repo root. Vercel treats 
 2. Import the `code-tube` repository.
 3. Leave the settings as they are (Framework Preset: Other) and click **Deploy**.
 
-Vercel gives you a link like `https://code-tube.vercel.app`. Every push to `main` redeploys the site automatically.
+Vercel gives you a link like `https://<project>.vercel.app` (this repo runs at https://code-tube-eta.vercel.app). Every push to `main` redeploys the site automatically.
+
+#### What it costs to host
+
+It runs on Vercel's free Hobby plan, which has no bill. If a month's traffic ever goes past the free limits, Vercel pauses the site for the rest of that 30-day window instead of charging. The site is built to stay well inside those limits:
+
+- Videos and thumbnails stream from YouTube's servers, not from Vercel, so watching costs the site almost nothing.
+- The page, styles and script are static files served from Vercel's CDN.
+- Catalog and search answers are cached on the CDN for a day (`Vercel-CDN-Cache-Control`), so most requests never start the serverless function. Each new deploy starts with a fresh cache.
+- Watch history is stored in each visitor's browser, so there is no database.
+
+Want heavy use, or your own changes? Fork the repo and deploy your own copy with the steps above.
 
 ### Any Node host (Render, Railway, a VPS)
 
@@ -107,7 +120,7 @@ Edit `data/catalog.json`. Each item looks like this:
 - `topics` must use ids from the `topics` list at the top of the file. The first topic is the main one.
 - Before adding a video, open `https://www.youtube.com/oembed?url=<video link>`. If it shows an error, the owner has turned off playback on other sites and the video will only open on YouTube.
 
-Restart the server after editing. Run the tests to check the file:
+Restart the server after editing (on Vercel, push to `main` and it redeploys). Run the tests to check the file:
 
 ```bash
 npm test

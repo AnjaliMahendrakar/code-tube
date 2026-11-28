@@ -41,6 +41,14 @@ test('videos are paginated and filter by language and topic', async () => {
   assert.ok(!('_title' in dsa.body.items[0]), 'internal search fields must not leak');
 });
 
+test('catalog answers are cached on the Vercel CDN, health and errors are not', async () => {
+  const videos = await get('/api/videos?limit=5');
+  assert.match(videos.headers.get('vercel-cdn-cache-control'), /max-age=86400/);
+  assert.equal(videos.headers.get('cache-control'), 'no-cache');
+  assert.equal((await get('/api/health')).headers.get('vercel-cdn-cache-control'), null);
+  assert.equal((await get('/api/watch?id=nope')).headers.get('vercel-cdn-cache-control'), null);
+});
+
 test('search ranks title matches first and respects language', async () => {
   const r = await get('/api/search?q=' + encodeURIComponent('striver graph'));
   assert.equal(r.status, 200);
